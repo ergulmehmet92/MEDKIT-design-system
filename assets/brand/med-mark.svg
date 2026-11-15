@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="164" viewBox="0 168 500 164" fill="currentColor" role="img" aria-label="Mehmet Ergul">
+<title>Mehmet Ergul</title>
+  <path d="M0 184C0 175.163 7.16344 168 16 168H51V332H0V184Z"/>
+  <path d="M57 168H108V332H57Z"/>
+  <path d="M114 168H164V332H114Z"/>
+  <path d="M172 168H332V218H172Z"/>
+  <path d="M172 225H500V275H172Z"/>
+  <path d="M172 282H332V332H172Z"/>
+  <path d="M339 218L339 168L484 168C492.837 168 500 175.163 500 184L500 218L339 218Z"/>
+  <path d="M339 332L339 282L500 282L500 316C500 324.837 492.837 332 484 332L339 332Z"/>
+</svg>

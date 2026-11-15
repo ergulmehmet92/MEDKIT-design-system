@@ -10,7 +10,8 @@
     "./tokens.css": "./dist/tokens/tokens.css",
     "./motion.json": "./dist/tokens/motion.json",
     "./medkit.css": "./dist/medkit.css",
-    "./tokens.json": "./dist/tokens/tokens.json"
+    "./tokens.json": "./dist/tokens/tokens.json",
+    "./assets/*": "./assets/*"
   },
   "sideEffects": [
     "**/*.css"
@@ -21,6 +22,7 @@
     "components/molecules",
     "components/organisms",
     "components/templates",
+    "assets",
     "dist",
     "fonts",
     "LICENSE",

@@ -7,6 +7,7 @@ MED·Kit follows [semantic versioning](docs/versioning.md). Dates are when a ver
 ### Added
 
 - `MedMark`, an atom: the MED mark in place of the name, drawn stroke by stroke on a 10s loop. The M rises from the baseline, each row of E and D is drawn left to right, it holds, retracts the way it was drawn and draws again. Still under reduced motion or `still`. Named "Mehmet Ergul" for screen readers by default.
+- `assets/`, exported as `@ergulmehmet92/medkit/assets/*`: the still MED mark and the partner logos (Mantro, NASA, MrSmith Studio, BASF, Artemide), each one colour in `currentColor`. Documented in `assets/README.md`.
 - Tokens: `motion.duration.mark-loop` (10s) and `motion.easing.exit`, slow to start and then gone, with the primitives `time.10000` and `curve.in-expo`.
 
 ## 2.1.0 (15 Nov 2026)
