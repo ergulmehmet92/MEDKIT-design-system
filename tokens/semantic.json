@@ -590,6 +590,21 @@
       "$type": "number",
       "$value": "{brightness.dim}",
       "$description": "How much a glass control dims the light behind it, so its label stays readable."
+    },
+    "tint": {
+      "$type": "number",
+      "$value": "{mix.058}",
+      "$description": "How much of the surface a glass panel keeps, so text on it stays readable over the light and the page."
+    },
+    "blur": {
+      "$type": "dimension",
+      "$value": "{blur.22}",
+      "$description": "How far a glass panel blurs what's behind it."
+    },
+    "saturate": {
+      "$type": "number",
+      "$value": "{saturation.135}",
+      "$description": "How much a glass panel lifts the colour of what's behind it."
     }
   },
   "radius": {

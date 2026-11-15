@@ -20,6 +20,7 @@ export * from "./atoms/textarea";
 export * from "./atoms/typewriter";
 export * from "./molecules/card";
 export * from "./molecules/chart-frame";
+export * from "./molecules/dropdown";
 export * from "./molecules/field";
 export * from "./molecules/gauge";
 export * from "./molecules/metric";

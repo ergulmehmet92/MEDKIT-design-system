@@ -6,6 +6,8 @@ MED·Kit follows [semantic versioning](docs/versioning.md). Dates are when a ver
 
 ### Added
 
+- Dropdown: a link with a glass panel of related links, on the disclosure pattern. Opens from its chevron button or a mouse hover, closes on Esc, a press outside or focus leaving. Header styles its own links only, so Dropdown rows keep theirs, and its phone menu shows a Dropdown's link alone.
+- Glass tokens: `glass.tint`, `glass.blur` and `glass.saturate`, composed once into `--mk-glass-surface`, `--mk-glass-backdrop`, `--mk-glass-edge`, `--mk-glass-shadow` and `--mk-glass-shadow-raised`, with the solid fallbacks built in. Card and Panel read them instead of their own copies, so Card now also turns solid for reduced transparency and more contrast, as Foundations/Materials says.
 - `MedMark`, an atom: the MED mark in place of the name, drawn stroke by stroke on a 10s loop. The M rises from the baseline, each row of E and D is drawn left to right, it holds, retracts the way it was drawn and draws again. Still under reduced motion or `still`. Named "Mehmet Ergul" for screen readers by default.
 - `assets/`, exported as `@ergulmehmet92/medkit/assets/*`: the still MED mark and the partner logos (Mantro, NASA, MrSmith Studio, BASF, Artemide), each one colour in `currentColor`. Documented in `assets/README.md`.
 - Tokens: `motion.duration.mark-loop` (10s) and `motion.easing.exit`, slow to start and then gone, with the primitives `time.10000` and `curve.in-expo`.

@@ -256,6 +256,9 @@
     --mk-brightness-full: 1;
     --mk-mix-030: 0.3;
     --mk-mix-044: 0.44;
+    --mk-mix-058: 0.58;
+    --mk-blur-22: 22px;
+    --mk-saturation-135: 1.35;
     --mk-radius-18: 1.125rem;
     --mk-radius-none: 0rem;
     --mk-radius-full: 999rem;
@@ -294,6 +297,9 @@
     --mk-inset-lg: var(--mk-space-8);
     --mk-inset-control: var(--mk-space-6);
     --mk-glass-brightness: var(--mk-brightness-dim);
+    --mk-glass-tint: var(--mk-mix-058);
+    --mk-glass-blur: var(--mk-blur-22);
+    --mk-glass-saturate: var(--mk-saturation-135);
     --mk-border-width-default: var(--mk-stroke-hairline);
     --mk-border-width-focus: var(--mk-stroke-focus);
     --mk-motion-duration-interaction: var(--mk-time-150);
@@ -670,6 +676,44 @@
     --mk-inset-section: clamp(3.5rem, 8vw, 7.5rem);
     --mk-gutter: clamp(1rem, 4vw, 4rem);
     --mk-page-inset: calc(var(--mk-gutter) + 1rem);
+  }
+
+  /* Glass, composed from its tokens once, so every glass surface is the same material. DTCG can't mix
+     colours or chain filters, so the composition lives here. Declared on each themed subtree as well,
+     so the surface follows the theme it sits in.
+
+     A glass surface that holds another glass surface (a header and its menus) paints its own glass on a
+     ::before layer. Glass on the element itself would make it the backdrop for everything inside it,
+     and the inner glass would blur only the outer one, never the page. */
+  :root,
+  [data-theme] {
+    --mk-glass-surface: color-mix(in oklab, var(--mk-color-surface-default) calc(var(--mk-glass-tint) * 100%), transparent);
+    --mk-glass-backdrop: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    --mk-glass-edge: color-mix(in oklab, var(--mk-color-material-specular) 14%, transparent);
+    --mk-glass-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--mk-color-material-specular) 16%, transparent),
+      0 18px 40px -24px color-mix(in oklab, var(--mk-color-material-shade) 70%, transparent);
+    --mk-glass-shadow-raised:
+      inset 0 1px 0 color-mix(in oklab, var(--mk-color-material-specular) 24%, transparent),
+      0 26px 48px -24px color-mix(in oklab, var(--mk-color-material-shade) 80%, transparent);
+  }
+
+  /* Glass needs its blur to keep text readable, so it turns solid without one, and for anyone who asks
+     for less transparency, more contrast or forced colours. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root,
+    [data-theme] {
+      --mk-glass-surface: var(--mk-color-surface-default);
+      --mk-glass-backdrop: none;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+    :root,
+    [data-theme] {
+      --mk-glass-surface: var(--mk-color-surface-default);
+      --mk-glass-backdrop: none;
+    }
   }
 }
 
@@ -2014,13 +2058,11 @@
     overflow: hidden;
     border-radius: var(--mk-radius-panel);
     color: var(--mk-color-text-default);
-    background: color-mix(in oklab, var(--mk-color-surface-default) 58%, transparent);
-    -webkit-backdrop-filter: blur(22px) saturate(1.35);
-    backdrop-filter: blur(22px) saturate(1.35);
-    border: var(--mk-border-width-default) solid color-mix(in oklab, var(--mk-color-material-specular) 14%, transparent);
-    box-shadow:
-      inset 0 1px 0 color-mix(in oklab, var(--mk-color-material-specular) 16%, transparent),
-      0 18px 40px -24px color-mix(in oklab, var(--mk-color-material-shade) 70%, transparent);
+    background: var(--mk-glass-surface);
+    -webkit-backdrop-filter: var(--mk-glass-backdrop);
+    backdrop-filter: var(--mk-glass-backdrop);
+    border: var(--mk-border-width-default) solid var(--mk-glass-edge);
+    box-shadow: var(--mk-glass-shadow);
     transition:
       translate var(--mk-motion-duration-settle) var(--mk-motion-easing-default),
       box-shadow var(--mk-motion-duration-settle) var(--mk-motion-easing-default);
@@ -2028,9 +2070,7 @@
     @media (hover: hover) {
       &:hover {
         translate: 0 -3px;
-        box-shadow:
-          inset 0 1px 0 color-mix(in oklab, var(--mk-color-material-specular) 24%, transparent),
-          0 26px 48px -24px color-mix(in oklab, var(--mk-color-material-shade) 80%, transparent);
+        box-shadow: var(--mk-glass-shadow-raised);
       }
     }
 
@@ -2172,12 +2212,6 @@
     align-items: center;
     gap: var(--mk-gap-sm);
     margin-block-start: var(--mk-space-1);
-  }
-
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .mk-card {
-      background: var(--mk-color-surface-default);
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -2676,6 +2710,196 @@
       background: Canvas;
       border-color: CanvasText;
       backdrop-filter: none;
+    }
+  }
+}
+
+/* components/molecules/dropdown/dropdown.css */
+@layer reset, tokens, base, components, utilities;
+
+@layer components {
+  .mk-dropdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .mk-dropdown-toggle {
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--mk-space-6);
+    min-block-size: 2.75rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--mk-radius-control);
+    background: none;
+    color: inherit;
+    cursor: pointer;
+
+    & svg {
+      opacity: 0.6;
+      transition: rotate var(--mk-motion-duration-settle) var(--mk-motion-easing-default);
+    }
+
+    &:focus-visible {
+      outline: var(--mk-border-width-focus) solid var(--mk-color-border-focus);
+      outline-offset: calc(var(--mk-border-width-focus) * -1);
+    }
+  }
+
+  /* Glass, lined up so its row text starts under the link's text. */
+  .mk-dropdown-panel {
+    --_inset: calc(var(--mk-space-2) + var(--mk-space-3));
+    position: absolute;
+    inset-block-start: calc(100% + var(--mk-space-2));
+    inset-inline-start: calc(var(--_inset) * -1);
+    z-index: 1;
+    box-sizing: border-box;
+    /* As wide as the longest row, so titles stay on one line until the screen runs out. */
+    inline-size: max-content;
+    min-inline-size: 18rem;
+    max-inline-size: min(34rem, 100vw - 2 * var(--mk-page-inset));
+    padding: var(--mk-space-2);
+    border-radius: var(--mk-radius-panel);
+    color: var(--mk-color-text-default);
+    background: var(--mk-glass-surface);
+    -webkit-backdrop-filter: var(--mk-glass-backdrop);
+    backdrop-filter: var(--mk-glass-backdrop);
+    border: var(--mk-border-width-default) solid var(--mk-glass-edge);
+    box-shadow: var(--mk-glass-shadow-raised);
+    opacity: 0;
+    translate: 0 calc(var(--mk-space-2) * -1);
+    visibility: hidden;
+    transition:
+      opacity var(--mk-motion-duration-interaction) var(--mk-motion-easing-default),
+      translate var(--mk-motion-duration-interaction) var(--mk-motion-easing-default),
+      visibility 0s linear var(--mk-motion-duration-interaction);
+
+    /* Bridges the gap to the link, so the pointer can cross it. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 100%;
+      block-size: calc(var(--mk-space-2) + 1px);
+    }
+  }
+
+  .mk-dropdown[data-align="end"] .mk-dropdown-panel {
+    inset-inline: auto 0;
+  }
+
+  .mk-dropdown[data-open] {
+    & .mk-dropdown-panel {
+      opacity: 1;
+      translate: 0 0;
+      visibility: visible;
+      transition:
+        opacity var(--mk-motion-duration-settle) var(--mk-motion-easing-default),
+        translate var(--mk-motion-duration-settle) var(--mk-motion-easing-default);
+    }
+
+    & .mk-dropdown-toggle svg {
+      rotate: 180deg;
+    }
+  }
+
+  .mk-dropdown-list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* The link stretches over its row, so the whole row is the target and the meta stays out of its name. */
+  .mk-dropdown-item {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--mk-gap-lg);
+    padding: var(--mk-space-3);
+    border-radius: calc(var(--mk-radius-panel) - var(--mk-space-2));
+    font-family: var(--mk-font-family-body);
+    font-size: var(--mk-font-size-label);
+    line-height: var(--mk-line-height-tight);
+    transition: background-color var(--mk-motion-duration-interaction) var(--mk-motion-easing-default);
+
+    & > a {
+      min-inline-size: 0;
+      color: inherit;
+      text-decoration: none;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+      }
+
+      &:focus-visible {
+        outline: none;
+      }
+    }
+
+    &:hover {
+      background: color-mix(in oklab, var(--mk-color-text-default) 8%, transparent);
+    }
+
+    &:has(> a:focus-visible) {
+      outline: var(--mk-border-width-focus) solid var(--mk-color-border-focus);
+      outline-offset: calc(var(--mk-border-width-focus) * -1);
+    }
+  }
+
+  .mk-dropdown-meta {
+    flex: none;
+    font-family: var(--mk-font-family-label);
+    font-size: var(--mk-font-size-chart);
+    font-variant-numeric: tabular-nums;
+    color: var(--mk-color-text-muted);
+  }
+
+  .mk-dropdown-footer {
+    margin-block-start: var(--mk-space-1);
+    padding: var(--mk-space-3);
+    padding-block-end: var(--mk-space-2);
+    border-block-start: var(--mk-border-width-default) solid var(--mk-color-border-default);
+    font-size: var(--mk-font-size-label);
+
+    & a {
+      color: var(--mk-color-text-muted);
+      text-decoration: none;
+
+      &:hover {
+        color: var(--mk-color-text-default);
+      }
+
+      &:focus-visible {
+        outline: var(--mk-border-width-focus) solid var(--mk-color-border-focus);
+        outline-offset: var(--mk-border-width-focus);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mk-dropdown-panel,
+    .mk-dropdown[data-open] .mk-dropdown-panel,
+    .mk-dropdown-toggle svg {
+      transition: none;
+      translate: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .mk-dropdown-panel {
+      border-color: CanvasText;
+      box-shadow: none;
+    }
+
+    .mk-dropdown-item:hover {
+      outline: 1px solid CanvasText;
     }
   }
 }
@@ -4293,7 +4517,8 @@
     list-style: none;
   }
 
-  .mk-header a {
+  /* The header's own links. Rows inside a Dropdown's panel take the Dropdown's styles. */
+  .mk-header a:not(.mk-dropdown-panel a) {
     display: inline-flex;
     align-items: center;
     min-block-size: 2.75rem;
@@ -4317,7 +4542,7 @@
     letter-spacing: var(--mk-tracking-title);
   }
 
-  .mk-header-links a {
+  .mk-header-links a:not(.mk-dropdown-panel a) {
     font-family: var(--mk-font-family-label);
     font-size: var(--mk-font-size-label);
     font-weight: var(--mk-font-weight-label);
@@ -4352,6 +4577,11 @@
     display: flex;
     flex-direction: column;
     gap: var(--mk-gap-lg);
+  }
+
+  /* In the menu, a dropdown's link stands alone: its pages are a tap away on the page it opens. */
+  .mk-header-menu-links :is(.mk-dropdown-toggle, .mk-dropdown-panel) {
+    display: none;
   }
 
   .mk-header-menu-close {
@@ -4574,13 +4804,11 @@
     padding-block-end: var(--mk-inset-md);
     border-radius: var(--mk-radius-panel);
     color: var(--mk-color-text-default);
-    background: color-mix(in oklab, var(--mk-color-surface-default) 58%, transparent);
-    -webkit-backdrop-filter: blur(22px) saturate(1.35);
-    backdrop-filter: blur(22px) saturate(1.35);
-    border: var(--mk-border-width-default) solid color-mix(in oklab, var(--mk-color-material-specular) 14%, transparent);
-    box-shadow:
-      inset 0 1px 0 color-mix(in oklab, var(--mk-color-material-specular) 16%, transparent),
-      0 18px 40px -24px color-mix(in oklab, var(--mk-color-material-shade) 70%, transparent);
+    background: var(--mk-glass-surface);
+    -webkit-backdrop-filter: var(--mk-glass-backdrop);
+    backdrop-filter: var(--mk-glass-backdrop);
+    border: var(--mk-border-width-default) solid var(--mk-glass-edge);
+    box-shadow: var(--mk-glass-shadow);
   }
 
   .mk-panel-head {
@@ -4637,21 +4865,6 @@
     border-block-start: var(--mk-border-width-default) solid var(--mk-color-border-default);
     font-size: var(--mk-font-size-label);
     color: var(--mk-color-text-muted);
-  }
-
-  /* The glass needs a backdrop to keep its text readable, so it turns solid without one. */
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .mk-panel {
-      background: var(--mk-color-surface-default);
-    }
-  }
-
-  @media (prefers-reduced-transparency: reduce) {
-    .mk-panel {
-      background: var(--mk-color-surface-default);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-    }
   }
 
   @media (forced-colors: active) {

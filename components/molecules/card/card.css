@@ -10,13 +10,11 @@
     overflow: hidden;
     border-radius: var(--mk-radius-panel);
     color: var(--mk-color-text-default);
-    background: color-mix(in oklab, var(--mk-color-surface-default) 58%, transparent);
-    -webkit-backdrop-filter: blur(22px) saturate(1.35);
-    backdrop-filter: blur(22px) saturate(1.35);
-    border: var(--mk-border-width-default) solid color-mix(in oklab, var(--mk-color-material-specular) 14%, transparent);
-    box-shadow:
-      inset 0 1px 0 color-mix(in oklab, var(--mk-color-material-specular) 16%, transparent),
-      0 18px 40px -24px color-mix(in oklab, var(--mk-color-material-shade) 70%, transparent);
+    background: var(--mk-glass-surface);
+    -webkit-backdrop-filter: var(--mk-glass-backdrop);
+    backdrop-filter: var(--mk-glass-backdrop);
+    border: var(--mk-border-width-default) solid var(--mk-glass-edge);
+    box-shadow: var(--mk-glass-shadow);
     transition:
       translate var(--mk-motion-duration-settle) var(--mk-motion-easing-default),
       box-shadow var(--mk-motion-duration-settle) var(--mk-motion-easing-default);
@@ -24,9 +22,7 @@
     @media (hover: hover) {
       &:hover {
         translate: 0 -3px;
-        box-shadow:
-          inset 0 1px 0 color-mix(in oklab, var(--mk-color-material-specular) 24%, transparent),
-          0 26px 48px -24px color-mix(in oklab, var(--mk-color-material-shade) 80%, transparent);
+        box-shadow: var(--mk-glass-shadow-raised);
       }
     }
 
@@ -168,12 +164,6 @@
     align-items: center;
     gap: var(--mk-gap-sm);
     margin-block-start: var(--mk-space-1);
-  }
-
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .mk-card {
-      background: var(--mk-color-surface-default);
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {

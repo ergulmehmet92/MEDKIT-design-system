@@ -12,6 +12,7 @@ import { resolveTokens } from "./scripts/resolve-tokens.mjs";
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, "dist/tokens");
 const FLUID = await readFile(join(ROOT, "tokens/fluid.css"), "utf8");
+const MATERIALS = await readFile(join(ROOT, "tokens/materials.css"), "utf8");
 const PREFIX = "mk";
 const LAYERS = "@layer reset, tokens, base, components, utilities;";
 const SUPPORTS = "(color: light-dark(#fff, #000))";
@@ -143,7 +144,7 @@ ${declarations(forced, "      ")}
     }
   }
 
-${FLUID.trimEnd().split("\n").map((line) => (line ? `  ${line}` : line)).join("\n")}
+${[FLUID, MATERIALS].map((file) => file.trimEnd().split("\n").map((line) => (line ? `  ${line}` : line)).join("\n")).join("\n\n")}
 }
 
 @layer base {

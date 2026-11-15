@@ -32,7 +32,8 @@
     list-style: none;
   }
 
-  .mk-header a {
+  /* The header's own links. Rows inside a Dropdown's panel take the Dropdown's styles. */
+  .mk-header a:not(.mk-dropdown-panel a) {
     display: inline-flex;
     align-items: center;
     min-block-size: 2.75rem;
@@ -56,7 +57,7 @@
     letter-spacing: var(--mk-tracking-title);
   }
 
-  .mk-header-links a {
+  .mk-header-links a:not(.mk-dropdown-panel a) {
     font-family: var(--mk-font-family-label);
     font-size: var(--mk-font-size-label);
     font-weight: var(--mk-font-weight-label);
@@ -91,6 +92,11 @@
     display: flex;
     flex-direction: column;
     gap: var(--mk-gap-lg);
+  }
+
+  /* In the menu, a dropdown's link stands alone: its pages are a tap away on the page it opens. */
+  .mk-header-menu-links :is(.mk-dropdown-toggle, .mk-dropdown-panel) {
+    display: none;
   }
 
   .mk-header-menu-close {

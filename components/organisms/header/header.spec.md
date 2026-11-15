@@ -22,7 +22,7 @@
 | `brand` | `ReactNode` | required | Usually a link home |
 | `actions` | `ReactNode` | none | |
 | `navigationLabel` | `string` | `"Primary"` | Names the landmarks |
-| `children` | `ReactNode` | none | Links. Plain anchors and framework links both work |
+| `children` | `ReactNode` | none | Links or Dropdowns. Plain anchors and framework links both work. In the menu, a Dropdown shows its link only |
 | native props | | | Passed to the root |
 
 ## States
@@ -75,4 +75,4 @@ The menu needs JavaScript to open. Without it, or before hydration, the button d
 
 ## Lineage
 
-**Contains:** HeaderMenu, IconButton, and whatever it's given, usually ThemeSwitch. **Used in:** the site's landing page and `/kit-check`.
+**Contains:** HeaderMenu, IconButton, and whatever it's given, usually ThemeSwitch and Dropdowns. **Used in:** the site's landing page and `/kit-check`.

@@ -10,9 +10,35 @@ Over the light, three materials:
 
 | Material | Used for | How it's made |
 |---|---|---|
-| **Glass** | Panels and cards | The surface at 58% over a 22px blur, a specular hairline, a soft shade, 18px corners |
+| **Glass** | Panels, cards, dropdowns | The surface at 58% over a 22px blur, a specular hairline, a soft shade, 18px corners |
 | **Lens** | Quiet buttons, chips, tabs, fields | Clear glass that bends the light at its rim, with a highlight facing the pointer's light; fields are a lens pressed in |
 | **Eclipse** | The one primary action, pressed chips | An opaque body that blocks the light, which spills past its edge |
+
+## Glass tokens
+
+Glass is one recipe, composed once in `tokens/materials.css` from `glass.tint`, `glass.blur` and `glass.saturate`. Every glass surface reads the same four roles:
+
+| Role | Holds |
+|---|---|
+| `--mk-glass-surface` | The surface colour at the glass tint |
+| `--mk-glass-backdrop` | The blur and saturation, for `backdrop-filter` |
+| `--mk-glass-edge` | The specular hairline, for the border |
+| `--mk-glass-shadow`, `--mk-glass-shadow-raised` | The top highlight and the shade; raised for hover and for anything floating above the page |
+
+The fallbacks live in the roles too, so a component gets them for free.
+
+### Glass inside glass
+
+A backdrop filter on an element makes that element the backdrop for everything inside it. Glass inside it then blurs only the outer glass, never the page, and reads as a flat tint. So a glass surface that holds other glass, like a fixed header with dropdowns, paints its own glass on `::before`:
+
+```css
+.site-header { position: fixed; isolation: isolate; }
+.site-header::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--mk-glass-surface);
+  backdrop-filter: var(--mk-glass-backdrop);
+}
+```
 
 ## Shapes
 

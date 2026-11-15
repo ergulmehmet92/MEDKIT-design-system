@@ -13,13 +13,11 @@
     padding-block-end: var(--mk-inset-md);
     border-radius: var(--mk-radius-panel);
     color: var(--mk-color-text-default);
-    background: color-mix(in oklab, var(--mk-color-surface-default) 58%, transparent);
-    -webkit-backdrop-filter: blur(22px) saturate(1.35);
-    backdrop-filter: blur(22px) saturate(1.35);
-    border: var(--mk-border-width-default) solid color-mix(in oklab, var(--mk-color-material-specular) 14%, transparent);
-    box-shadow:
-      inset 0 1px 0 color-mix(in oklab, var(--mk-color-material-specular) 16%, transparent),
-      0 18px 40px -24px color-mix(in oklab, var(--mk-color-material-shade) 70%, transparent);
+    background: var(--mk-glass-surface);
+    -webkit-backdrop-filter: var(--mk-glass-backdrop);
+    backdrop-filter: var(--mk-glass-backdrop);
+    border: var(--mk-border-width-default) solid var(--mk-glass-edge);
+    box-shadow: var(--mk-glass-shadow);
   }
 
   .mk-panel-head {
@@ -76,21 +74,6 @@
     border-block-start: var(--mk-border-width-default) solid var(--mk-color-border-default);
     font-size: var(--mk-font-size-label);
     color: var(--mk-color-text-muted);
-  }
-
-  /* The glass needs a backdrop to keep its text readable, so it turns solid without one. */
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .mk-panel {
-      background: var(--mk-color-surface-default);
-    }
-  }
-
-  @media (prefers-reduced-transparency: reduce) {
-    .mk-panel {
-      background: var(--mk-color-surface-default);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-    }
   }
 
   @media (forced-colors: active) {
