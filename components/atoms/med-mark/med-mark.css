@@ -1,0 +1,81 @@
+@layer reset, tokens, base, components, utilities;
+
+@layer components {
+  .mk-med-mark {
+    display: block;
+    block-size: 1.1em;
+    inline-size: auto;
+    aspect-ratio: 500 / 164;
+  }
+
+  .mk-med-mark-stick {
+    fill: currentColor;
+    transform-box: fill-box;
+    animation: mk-med-mark-draw-h var(--mk-motion-duration-mark-loop) linear infinite both;
+    animation-delay: calc(var(--mk-med-mark-order, 0) * var(--mk-motion-delay-stagger));
+  }
+
+  .mk-med-mark-stick[data-axis="v"] {
+    animation-name: mk-med-mark-draw-v;
+  }
+
+  .mk-med-mark[data-still] .mk-med-mark-stick {
+    animation: none;
+  }
+
+  /* One loop: draw in the first 6.5%, hold, retract onward from 94.3% to 98.5%, then a beat empty.
+     The draw runs on the default easing, the retract on the exit easing. */
+  @keyframes mk-med-mark-draw-v {
+    0% {
+      transform: scaleY(0);
+      transform-origin: 50% 100%;
+      animation-timing-function: var(--mk-motion-easing-default);
+    }
+    6.5% {
+      transform: scaleY(1);
+      transform-origin: 50% 100%;
+      animation-timing-function: var(--mk-motion-easing-linear);
+    }
+    94.3% {
+      transform: scaleY(1);
+      transform-origin: 50% 0%;
+      animation-timing-function: var(--mk-motion-easing-exit);
+    }
+    98.5%,
+    100% {
+      transform: scaleY(0);
+      transform-origin: 50% 0%;
+    }
+  }
+
+  @keyframes mk-med-mark-draw-h {
+    0% {
+      transform: scaleX(0);
+      transform-origin: 0% 50%;
+      animation-timing-function: var(--mk-motion-easing-default);
+    }
+    6.5% {
+      transform: scaleX(1);
+      transform-origin: 0% 50%;
+      animation-timing-function: var(--mk-motion-easing-linear);
+    }
+    94.3% {
+      transform: scaleX(1);
+      transform-origin: 100% 50%;
+      animation-timing-function: var(--mk-motion-easing-exit);
+    }
+    98.5%,
+    100% {
+      transform: scaleX(0);
+      transform-origin: 100% 50%;
+    }
+  }
+
+  /* Off, not shortened: a host's global reduced-motion rule that cuts animations to one tiny run would end on the
+     empty last frame, so this wins over it. */
+  @media (prefers-reduced-motion: reduce) {
+    .mk-med-mark .mk-med-mark-stick {
+      animation: none !important;
+    }
+  }
+}

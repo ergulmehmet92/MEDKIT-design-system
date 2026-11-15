@@ -275,9 +275,11 @@
     --mk-time-1800: 1.8s;
     --mk-time-2000: 2s;
     --mk-time-2400: 2.4s;
+    --mk-time-10000: 10s;
     --mk-curve-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     --mk-curve-in-out: cubic-bezier(0.37, 0, 0.63, 1);
     --mk-curve-linear: cubic-bezier(0, 0, 1, 1);
+    --mk-curve-in-expo: cubic-bezier(0.7, 0, 0.84, 0);
     --mk-line-height-tight: var(--mk-leading-100);
     --mk-line-height-snug: var(--mk-leading-200);
     --mk-line-height-body: var(--mk-leading-300);
@@ -304,11 +306,13 @@
     --mk-motion-duration-relay-step: var(--mk-time-2000);
     --mk-motion-duration-lamp-pulse: var(--mk-time-2400);
     --mk-motion-duration-lamp-blink: var(--mk-time-1000);
+    --mk-motion-duration-mark-loop: var(--mk-time-10000);
     --mk-motion-delay-theme-text: var(--mk-time-200);
     --mk-motion-delay-stagger: var(--mk-time-60);
     --mk-motion-easing-default: var(--mk-curve-out-expo);
     --mk-motion-easing-ambient: var(--mk-curve-in-out);
     --mk-motion-easing-linear: var(--mk-curve-linear);
+    --mk-motion-easing-exit: var(--mk-curve-in-expo);
     --mk-dataviz-tint: var(--mk-mix-044);
   }
 
@@ -1606,6 +1610,89 @@
   @media (forced-colors: active) {
     .mk-living-light {
       display: none;
+    }
+  }
+}
+
+/* components/atoms/med-mark/med-mark.css */
+@layer reset, tokens, base, components, utilities;
+
+@layer components {
+  .mk-med-mark {
+    display: block;
+    block-size: 1.1em;
+    inline-size: auto;
+    aspect-ratio: 500 / 164;
+  }
+
+  .mk-med-mark-stick {
+    fill: currentColor;
+    transform-box: fill-box;
+    animation: mk-med-mark-draw-h var(--mk-motion-duration-mark-loop) linear infinite both;
+    animation-delay: calc(var(--mk-med-mark-order, 0) * var(--mk-motion-delay-stagger));
+  }
+
+  .mk-med-mark-stick[data-axis="v"] {
+    animation-name: mk-med-mark-draw-v;
+  }
+
+  .mk-med-mark[data-still] .mk-med-mark-stick {
+    animation: none;
+  }
+
+  /* One loop: draw in the first 6.5%, hold, retract onward from 94.3% to 98.5%, then a beat empty.
+     The draw runs on the default easing, the retract on the exit easing. */
+  @keyframes mk-med-mark-draw-v {
+    0% {
+      transform: scaleY(0);
+      transform-origin: 50% 100%;
+      animation-timing-function: var(--mk-motion-easing-default);
+    }
+    6.5% {
+      transform: scaleY(1);
+      transform-origin: 50% 100%;
+      animation-timing-function: var(--mk-motion-easing-linear);
+    }
+    94.3% {
+      transform: scaleY(1);
+      transform-origin: 50% 0%;
+      animation-timing-function: var(--mk-motion-easing-exit);
+    }
+    98.5%,
+    100% {
+      transform: scaleY(0);
+      transform-origin: 50% 0%;
+    }
+  }
+
+  @keyframes mk-med-mark-draw-h {
+    0% {
+      transform: scaleX(0);
+      transform-origin: 0% 50%;
+      animation-timing-function: var(--mk-motion-easing-default);
+    }
+    6.5% {
+      transform: scaleX(1);
+      transform-origin: 0% 50%;
+      animation-timing-function: var(--mk-motion-easing-linear);
+    }
+    94.3% {
+      transform: scaleX(1);
+      transform-origin: 100% 50%;
+      animation-timing-function: var(--mk-motion-easing-exit);
+    }
+    98.5%,
+    100% {
+      transform: scaleX(0);
+      transform-origin: 100% 50%;
+    }
+  }
+
+  /* Off, not shortened: a host's global reduced-motion rule that cuts animations to one tiny run would end on the
+     empty last frame, so this wins over it. */
+  @media (prefers-reduced-motion: reduce) {
+    .mk-med-mark .mk-med-mark-stick {
+      animation: none !important;
     }
   }
 }

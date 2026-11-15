@@ -662,6 +662,10 @@
       "lamp-blink": {
         "$value": "{time.1000}",
         "$description": "The Failed lamp's blink and the typing caret. Never shorter: nothing blinks faster than once a second."
+      },
+      "mark-loop": {
+        "$value": "{time.10000}",
+        "$description": "One loop of the MED mark: draw, hold, retract. The draw and the retract are fixed shares of it, 6.5% and 4.2%."
       }
     },
     "delay": {
@@ -688,6 +692,10 @@
       "linear": {
         "$value": "{curve.linear}",
         "$description": "Scans and progress: the Stale sweep."
+      },
+      "exit": {
+        "$value": "{curve.in-expo}",
+        "$description": "Departures: slow to start, then gone. The MED mark retracting."
       }
     }
   },

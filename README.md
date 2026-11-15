@@ -51,7 +51,7 @@ For video, `@ergulmehmet92/medkit/motion.json` holds the motion scale in millise
 
 | Level | Components |
 |---|---|
-| Atoms | Avatar, Badge, Button, IconButton, Chip, CountUp, DrawLine, Eyebrow, GridRails, Heading, Input, Link, LivingLight, Reveal, Rule, Select, StatusLamp, Textarea, Typewriter |
+| Atoms | Avatar, Badge, Button, IconButton, Chip, CountUp, DrawLine, Eyebrow, GridRails, Heading, Input, Link, LivingLight, MedMark, Reveal, Rule, Select, StatusLamp, Textarea, Typewriter |
 | Molecules | Card, ChartFrame, Field, Gauge, Metric, PullQuote, Sparkline, StatusPill, StepRelay, Tabs, ThemeSwitch, TrackBar |
 | Organisms | Fifteen charts, four cards (Case, Entry, Media, Post), ContactRoutes, DataTable, Footer, Header, MetricRow, Panel, PosterHeadline, Section |
 | Templates | EditorialPage, DashboardPage |

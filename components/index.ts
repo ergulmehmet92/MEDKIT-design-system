@@ -11,6 +11,7 @@ export * from "./atoms/icon-button";
 export * from "./atoms/input";
 export * from "./atoms/link";
 export * from "./atoms/living-light";
+export * from "./atoms/med-mark";
 export * from "./atoms/reveal";
 export * from "./atoms/rule";
 export * from "./atoms/select";
