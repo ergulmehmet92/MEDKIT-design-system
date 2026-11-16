@@ -4,8 +4,8 @@
   /* Glass with the panel's corners, as chosen on the Cards board (option A). */
   .mk-card {
     position: relative;
-    display: grid;
-    grid-template-rows: auto 1fr;
+    display: flex;
+    flex-direction: column;
     min-inline-size: 0;
     overflow: hidden;
     border-radius: var(--mk-radius-panel);
@@ -35,6 +35,7 @@
 
   .mk-card-media {
     position: relative;
+    flex: none;
     margin: var(--mk-space-2) var(--mk-space-2) 0;
     overflow: hidden;
     aspect-ratio: 16 / 9;
@@ -94,7 +95,9 @@
     white-space: nowrap;
   }
 
+  /* The body takes the card's spare height, and the foot sits at its bottom, so chips line up across a grid. */
   .mk-card-body {
+    flex: 1;
     display: flex;
     flex-direction: column;
     gap: var(--mk-gap-sm);
@@ -163,7 +166,8 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--mk-gap-sm);
-    margin-block-start: var(--mk-space-1);
+    margin-block-start: auto;
+    padding-block-start: var(--mk-space-1);
   }
 
   @media (prefers-reduced-motion: reduce) {

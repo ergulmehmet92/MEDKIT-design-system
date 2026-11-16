@@ -205,6 +205,7 @@
     --mk-font-family-mono: 'Share Tech Mono', ui-monospace, Menlo, monospace;
     --mk-font-family-body: var(--mk-font-family-sans);
     --mk-font-family-label: var(--mk-font-family-mono);
+    --mk-font-family-numeral: var(--mk-font-family-mono);
     --mk-font-weight-regular: 400;
     --mk-font-weight-bold: 700;
     --mk-font-weight-body: var(--mk-font-weight-regular);
@@ -648,8 +649,11 @@
   /* What DTCG can't express. Maximums stay within 2.5 times their minimums, and the rem in the
      middle value keeps browser zoom working at every width. */
   :root {
-    --mk-font-size-display: clamp(var(--mk-font-size-600), 1.6rem + 7vw, var(--mk-font-size-800));
-    --mk-font-size-heading: clamp(var(--mk-font-size-500), 1.4rem + 5.6vw, var(--mk-font-size-700));
+    /* Display follows its container (cqi), not the viewport: a hero's headline is sized to the column it sits in,
+       about 19 characters a line, so it keeps to that column at every width. Outside a container, cqi falls back
+       to the small viewport. Heading sits a clear step under it. */
+    --mk-font-size-display: clamp(var(--mk-font-size-500), 0.5rem + 4.2cqi, var(--mk-font-size-700));
+    --mk-font-size-heading: clamp(var(--mk-font-size-400), 1rem + 2.6vw, var(--mk-font-size-600));
     --mk-font-size-feature: clamp(2rem, 1rem + 4vw, 4.5rem);
     --mk-tracking-display: -0.04em;
     --mk-tracking-title: -0.02em;
@@ -2052,8 +2056,8 @@
   /* Glass with the panel's corners, as chosen on the Cards board (option A). */
   .mk-card {
     position: relative;
-    display: grid;
-    grid-template-rows: auto 1fr;
+    display: flex;
+    flex-direction: column;
     min-inline-size: 0;
     overflow: hidden;
     border-radius: var(--mk-radius-panel);
@@ -2083,6 +2087,7 @@
 
   .mk-card-media {
     position: relative;
+    flex: none;
     margin: var(--mk-space-2) var(--mk-space-2) 0;
     overflow: hidden;
     aspect-ratio: 16 / 9;
@@ -2142,7 +2147,9 @@
     white-space: nowrap;
   }
 
+  /* The body takes the card's spare height, and the foot sits at its bottom, so chips line up across a grid. */
   .mk-card-body {
+    flex: 1;
     display: flex;
     flex-direction: column;
     gap: var(--mk-gap-sm);
@@ -2211,7 +2218,8 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--mk-gap-sm);
-    margin-block-start: var(--mk-space-1);
+    margin-block-start: auto;
+    padding-block-start: var(--mk-space-1);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -3207,6 +3215,42 @@
   }
 }
 
+/* components/molecules/section-head/section-head.css */
+@layer reset, tokens, base, components, utilities;
+
+@layer components {
+  /* One left-aligned column. The numeral is a small label over the heading, not a graphic beside it. */
+  .mk-section-head {
+    display: grid;
+    justify-items: start;
+    gap: var(--mk-gap-md);
+    max-inline-size: 48rem;
+  }
+
+  .mk-section-head-index {
+    margin-block-end: calc(var(--mk-gap-sm) - var(--mk-gap-md));
+    font-family: var(--mk-font-family-numeral);
+    font-size: var(--mk-font-size-label);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--mk-tracking-label);
+    line-height: var(--mk-line-height-snug);
+    color: var(--mk-color-text-muted);
+  }
+
+  .mk-section-head-lead {
+    margin: 0;
+    max-inline-size: 34em;
+    font-size: var(--mk-font-size-lead);
+    letter-spacing: var(--mk-tracking-title);
+    line-height: var(--mk-line-height-body);
+    color: var(--mk-color-text-muted);
+  }
+
+  .mk-section-head-action {
+    margin-block-start: var(--mk-space-1);
+  }
+}
+
 /* components/molecules/sparkline/sparkline.css */
 @layer reset, tokens, base, components, utilities;
 
@@ -3963,7 +4007,9 @@
 @layer reset, tokens, base, components, utilities;
 
 @layer components {
+  /* Links at title size between hairlines, kept to a readable width. */
   .mk-contact-routes {
+    max-inline-size: 40rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -3972,16 +4018,20 @@
       border-block-start: var(--mk-border-width-default) solid var(--mk-color-border-default);
     }
 
+    & li:last-child {
+      border-block-end: var(--mk-border-width-default) solid var(--mk-color-border-default);
+    }
+
     & a {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: var(--mk-gap-md);
-      padding-block: var(--mk-inset-lg);
+      padding-block: var(--mk-inset-md);
       color: inherit;
-      font-size: var(--mk-font-size-feature);
-      letter-spacing: var(--mk-tracking-display);
-      line-height: var(--mk-line-height-tight);
+      font-size: var(--mk-font-size-title);
+      letter-spacing: var(--mk-tracking-title);
+      line-height: var(--mk-line-height-snug);
       text-decoration: none;
       overflow-wrap: anywhere;
       transition: color var(--mk-motion-duration-interaction) var(--mk-motion-easing-default);
@@ -4002,8 +4052,8 @@
 
     & svg {
       flex: none;
-      inline-size: 0.4em;
-      block-size: 0.4em;
+      inline-size: 0.5em;
+      block-size: 0.5em;
     }
   }
 }
@@ -4380,22 +4430,37 @@
 
   .mk-footer-sign {
     display: grid;
-    gap: var(--mk-gap-md);
+    justify-items: start;
+    gap: var(--mk-gap-sm);
     align-content: start;
+  }
+
+  /* The mark at the header brand's size, so the two ends of the page match. */
+  .mk-footer-mark {
+    display: flex;
+    font-size: var(--mk-font-size-lead);
+    line-height: 1;
   }
 
   .mk-footer-name {
     margin: 0;
-    font-size: var(--mk-font-size-subheading);
-    line-height: var(--mk-line-height-tight);
-    letter-spacing: -0.03em;
+    font-size: var(--mk-font-size-body);
+    line-height: var(--mk-line-height-snug);
+  }
+
+  .mk-footer-statement {
+    display: grid;
+    justify-items: start;
+    gap: var(--mk-gap-md);
+    align-content: start;
   }
 
   .mk-footer-thesis {
     margin: 0;
-    max-inline-size: 26em;
-    color: var(--mk-color-text-muted);
-    line-height: var(--mk-line-height-body);
+    max-inline-size: 24em;
+    font-size: var(--mk-font-size-title);
+    letter-spacing: var(--mk-tracking-title);
+    line-height: var(--mk-line-height-snug);
   }
 
   .mk-footer-nav {
@@ -4460,13 +4525,18 @@
     }
   }
 
-  /* Wide: the name beside three link lists, as on the board at 1440. */
+  /* Wide: the mark and name on the left; the slogan, its action and the link lists down the right. */
   @container (width >= 48rem) {
     .mk-footer-inner {
       grid-template-columns: 5fr 7fr;
     }
 
+    .mk-footer-sign {
+      grid-row: span 2;
+    }
+
     .mk-footer-nav {
+      grid-column: 2;
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
@@ -5352,11 +5422,22 @@
     box-sizing: border-box;
     min-block-size: max(100svh, 46rem);
     padding: 7rem var(--mk-page-inset) var(--mk-gap-xl);
+    /* The display size and the title's measure follow the hero's width. */
+    container-type: inline-size;
   }
 
   .mk-page-hero-title {
-    max-inline-size: 12.5em;
     overflow-wrap: break-word;
+  }
+
+  /* Wide, the rails split the hero in two and the headline keeps to the first column, the one the kicker sits
+     in, at every width. The display size scales with the hero, so it stays about five lines. Container sizes
+     are the hero's content box, inside its page inset: 42rem of content is the 48rem hero where the middle
+     rail appears, and half of it ends at that rail. */
+  @container (width >= 42rem) {
+    .mk-page-hero-title {
+      max-inline-size: calc(50cqi - var(--mk-gap-md));
+    }
   }
 
   .mk-page-hero-accent {
@@ -5386,8 +5467,14 @@
   .mk-card-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+    grid-auto-rows: 1fr;
     gap: var(--mk-gap-lg);
-    align-items: start;
+  }
+
+  /* Every card in a grid is the same width and the same height, the tallest one's, even inside a wrapper such
+     as Reveal. */
+  .mk-card-grid > :not(.mk-card) {
+    display: grid;
   }
 
   @media (prefers-reduced-motion: reduce) {

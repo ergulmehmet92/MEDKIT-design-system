@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Badge } from "../../atoms/badge";
+import { Button } from "../../atoms/button";
+import { MedMark } from "../../atoms/med-mark";
 import { PullQuote } from "../../molecules/pull-quote";
 import { Footer } from "./Footer";
 
@@ -8,8 +10,14 @@ const meta = {
   component: Footer,
   subcomponents: { PullQuote },
   args: {
+    mark: <MedMark still />,
     name: "Mehmet Ergul",
     thesis: "Designer and builder. Not the artifact: the system that produces it.",
+    action: (
+      <Button variant="quiet" href="#contact">
+        Get in touch
+      </Button>
+    ),
     groups: [
       { title: "Work", links: [{ label: "Case studies", href: "#" }, { label: "Build log", href: "#" }, { label: "MED·Kit", href: "#" }] },
       { title: "Writing", links: [{ label: "Posts", href: "#" }, { label: "Talks", href: "#" }] },
@@ -27,7 +35,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Board: the name beside three link lists from 48rem; stacked below that. */
+/** The mark and name on the left; the slogan, its action and three link lists on the right, from 48rem. Stacked below that. */
 export const Wide: Story = {};
 
 export const Narrow: Story = { decorators: [(Story) => <div style={{ inlineSize: 375 }}><Story /></div>] };

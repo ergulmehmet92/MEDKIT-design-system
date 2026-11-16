@@ -19,6 +19,16 @@ Two faces. **TeX Gyre Heros** sets everything people read; **Share Tech Mono** s
   ]}
 />
 
+## Fluid sizes
+
+- **Display** follows its container, not the viewport: `clamp(2.75rem, 0.5rem + 4.2cqi, 6.5rem)`. PageHero is a container and keeps its headline to the first of its two columns, so the headline sets in about five lines of about 19 characters at every width. Outside a container, `cqi` falls back to the small viewport.
+- **Heading** is a clear step under it: `clamp(1.75rem, 1rem + 2.6vw, 3.25rem)`. It names sections, through SectionHead.
+- Every fluid size keeps rem in its middle term and its maximum within 2.5 times its minimum, so browser zoom works at every width.
+
+## Numerals
+
+Section numbers and dates use `--mk-font-family-numeral`, the mono, in tabular figures. A section number stays at label size above its heading: it's an index, not a graphic.
+
 ## Poster moments
 
 PosterHeadline uses the poster size, leading and tracking: very large, very tight, bold, cut through to the light. Use it once on a page, for a few words.

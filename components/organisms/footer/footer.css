@@ -16,22 +16,37 @@
 
   .mk-footer-sign {
     display: grid;
-    gap: var(--mk-gap-md);
+    justify-items: start;
+    gap: var(--mk-gap-sm);
     align-content: start;
+  }
+
+  /* The mark at the header brand's size, so the two ends of the page match. */
+  .mk-footer-mark {
+    display: flex;
+    font-size: var(--mk-font-size-lead);
+    line-height: 1;
   }
 
   .mk-footer-name {
     margin: 0;
-    font-size: var(--mk-font-size-subheading);
-    line-height: var(--mk-line-height-tight);
-    letter-spacing: -0.03em;
+    font-size: var(--mk-font-size-body);
+    line-height: var(--mk-line-height-snug);
+  }
+
+  .mk-footer-statement {
+    display: grid;
+    justify-items: start;
+    gap: var(--mk-gap-md);
+    align-content: start;
   }
 
   .mk-footer-thesis {
     margin: 0;
-    max-inline-size: 26em;
-    color: var(--mk-color-text-muted);
-    line-height: var(--mk-line-height-body);
+    max-inline-size: 24em;
+    font-size: var(--mk-font-size-title);
+    letter-spacing: var(--mk-tracking-title);
+    line-height: var(--mk-line-height-snug);
   }
 
   .mk-footer-nav {
@@ -96,13 +111,18 @@
     }
   }
 
-  /* Wide: the name beside three link lists, as on the board at 1440. */
+  /* Wide: the mark and name on the left; the slogan, its action and the link lists down the right. */
   @container (width >= 48rem) {
     .mk-footer-inner {
       grid-template-columns: 5fr 7fr;
     }
 
+    .mk-footer-sign {
+      grid-row: span 2;
+    }
+
     .mk-footer-nav {
+      grid-column: 2;
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 

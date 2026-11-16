@@ -94,7 +94,8 @@ describe("fluid display type", () => {
   });
 
   it("mixes rem into the fluid part, so browser zoom keeps working at every width", () => {
-    expect(css()).toMatch(/--mk-font-size-display: clamp\([^,]+, [\d.]+rem \+ [\d.]+vw, /);
+    expect(css()).toMatch(/--mk-font-size-display: clamp\([^,]+, [\d.]+rem \+ [\d.]+cqi, /);
+    expect(css()).toMatch(/--mk-font-size-heading: clamp\([^,]+, [\d.]+rem \+ [\d.]+vw, /);
   });
 });
 

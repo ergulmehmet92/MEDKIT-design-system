@@ -1,0 +1,34 @@
+@layer reset, tokens, base, components, utilities;
+
+@layer components {
+  /* One left-aligned column. The numeral is a small label over the heading, not a graphic beside it. */
+  .mk-section-head {
+    display: grid;
+    justify-items: start;
+    gap: var(--mk-gap-md);
+    max-inline-size: 48rem;
+  }
+
+  .mk-section-head-index {
+    margin-block-end: calc(var(--mk-gap-sm) - var(--mk-gap-md));
+    font-family: var(--mk-font-family-numeral);
+    font-size: var(--mk-font-size-label);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--mk-tracking-label);
+    line-height: var(--mk-line-height-snug);
+    color: var(--mk-color-text-muted);
+  }
+
+  .mk-section-head-lead {
+    margin: 0;
+    max-inline-size: 34em;
+    font-size: var(--mk-font-size-lead);
+    letter-spacing: var(--mk-tracking-title);
+    line-height: var(--mk-line-height-body);
+    color: var(--mk-color-text-muted);
+  }
+
+  .mk-section-head-action {
+    margin-block-start: var(--mk-space-1);
+  }
+}

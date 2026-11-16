@@ -1,7 +1,9 @@
 @layer reset, tokens, base, components, utilities;
 
 @layer components {
+  /* Links at title size between hairlines, kept to a readable width. */
   .mk-contact-routes {
+    max-inline-size: 40rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -10,16 +12,20 @@
       border-block-start: var(--mk-border-width-default) solid var(--mk-color-border-default);
     }
 
+    & li:last-child {
+      border-block-end: var(--mk-border-width-default) solid var(--mk-color-border-default);
+    }
+
     & a {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: var(--mk-gap-md);
-      padding-block: var(--mk-inset-lg);
+      padding-block: var(--mk-inset-md);
       color: inherit;
-      font-size: var(--mk-font-size-feature);
-      letter-spacing: var(--mk-tracking-display);
-      line-height: var(--mk-line-height-tight);
+      font-size: var(--mk-font-size-title);
+      letter-spacing: var(--mk-tracking-title);
+      line-height: var(--mk-line-height-snug);
       text-decoration: none;
       overflow-wrap: anywhere;
       transition: color var(--mk-motion-duration-interaction) var(--mk-motion-easing-default);
@@ -40,8 +46,8 @@
 
     & svg {
       flex: none;
-      inline-size: 0.4em;
-      block-size: 0.4em;
+      inline-size: 0.5em;
+      block-size: 0.5em;
     }
   }
 }

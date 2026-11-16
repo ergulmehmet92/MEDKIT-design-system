@@ -1,6 +1,6 @@
 # mk-contact-routes
 
-**Purpose:** Offers the ways to get in touch, as large links.
+**Purpose:** Offers the ways to get in touch, as links at title size, at most 40rem wide.
 **Atomic level:** Organism, because it's a distinct section of repeated parts.
 **Status:** Ready
 
@@ -22,7 +22,7 @@
 
 | State | Look and behaviour |
 |---|---|
-| default | Default text colour, with a hairline above |
+| default | Default text colour, between hairlines |
 | hover | Accent text colour |
 | focus-visible | 2px outline with `--mk-color-border-focus` |
 | active, disabled, loading, error | n/a |
@@ -35,7 +35,7 @@ None.
 
 ## Tokens and theming
 
-**Tokens consumed:** `--mk-font-size-feature`, `--mk-color-text-accent`, `--mk-color-border-default`, `--mk-color-border-focus`, plus inset, gap, tracking, line-height, border-width and motion roles.
+**Tokens consumed:** `--mk-font-size-title`, `--mk-color-text-accent`, `--mk-color-border-default`, `--mk-color-border-focus`, plus inset, gap, tracking, line-height, border-width and motion roles.
 
 ## Events
 

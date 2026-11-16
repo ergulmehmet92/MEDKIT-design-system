@@ -21,8 +21,25 @@ describe("Footer", () => {
     expect(screen.getAllByRole("link")).toHaveLength(4);
   });
 
-  it("passes axe", async () => {
+  it("puts the mark over the name, and the slogan with its action opposite", () => {
+    const { container } = render(
+      <Footer mark={<svg role="img" aria-label="MED" />} name="Mehmet Ergul" thesis="Not the artifact." action={<a href="#contact">Get in touch</a>} groups={groups} />,
+    );
+
+    const sign = container.querySelector(".mk-footer-sign");
+    expect(sign?.firstElementChild?.className).toBe("mk-footer-mark");
+    expect(sign?.textContent).toBe("Mehmet Ergul");
+    const statement = container.querySelector(".mk-footer-statement");
+    expect(statement?.textContent).toBe("Not the artifact.Get in touch");
+  });
+
+  it("leaves the statement out when there's no slogan or action", () => {
     const { container } = render(<Footer name="Mehmet Ergul" groups={groups} />);
+    expect(container.querySelector(".mk-footer-statement")).toBeNull();
+  });
+
+  it("passes axe", async () => {
+    const { container } = render(<Footer mark={<svg role="img" aria-label="MED" />} name="Mehmet Ergul" thesis="Not the artifact." action={<a href="#contact">Get in touch</a>} groups={groups} />);
     expect((await axe.run(container)).violations).toEqual([]);
   });
 });

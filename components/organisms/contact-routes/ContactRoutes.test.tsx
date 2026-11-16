@@ -32,6 +32,7 @@ describe("ContactRoutes", () => {
     expect(css).toContain("--mk-color-text-accent");
     expect(css).toContain("--mk-color-border-focus");
     expect(css).toContain("overflow-wrap: anywhere");
-    expect(css).toContain("--mk-font-size-feature");
+    expect(css).toContain("--mk-font-size-title");
+    expect(css).not.toContain("--mk-font-size-feature");
   });
 });

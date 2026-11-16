@@ -470,6 +470,10 @@
       "label": {
         "$value": "{font.family.mono}",
         "$description": "Uppercase labels and metadata."
+      },
+      "numeral": {
+        "$value": "{font.family.mono}",
+        "$description": "Section numerals and dates, set in tabular figures."
       }
     },
     "weight": {

@@ -204,6 +204,7 @@
     --mk-font-family-mono: 'Share Tech Mono', ui-monospace, Menlo, monospace;
     --mk-font-family-body: var(--mk-font-family-sans);
     --mk-font-family-label: var(--mk-font-family-mono);
+    --mk-font-family-numeral: var(--mk-font-family-mono);
     --mk-font-weight-regular: 400;
     --mk-font-weight-bold: 700;
     --mk-font-weight-body: var(--mk-font-weight-regular);
@@ -647,8 +648,11 @@
   /* What DTCG can't express. Maximums stay within 2.5 times their minimums, and the rem in the
      middle value keeps browser zoom working at every width. */
   :root {
-    --mk-font-size-display: clamp(var(--mk-font-size-600), 1.6rem + 7vw, var(--mk-font-size-800));
-    --mk-font-size-heading: clamp(var(--mk-font-size-500), 1.4rem + 5.6vw, var(--mk-font-size-700));
+    /* Display follows its container (cqi), not the viewport: a hero's headline is sized to the column it sits in,
+       about 19 characters a line, so it keeps to that column at every width. Outside a container, cqi falls back
+       to the small viewport. Heading sits a clear step under it. */
+    --mk-font-size-display: clamp(var(--mk-font-size-500), 0.5rem + 4.2cqi, var(--mk-font-size-700));
+    --mk-font-size-heading: clamp(var(--mk-font-size-400), 1rem + 2.6vw, var(--mk-font-size-600));
     --mk-font-size-feature: clamp(2rem, 1rem + 4vw, 4.5rem);
     --mk-tracking-display: -0.04em;
     --mk-tracking-title: -0.02em;

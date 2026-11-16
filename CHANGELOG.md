@@ -11,6 +11,17 @@ MED·Kit follows [semantic versioning](docs/versioning.md). Dates are when a ver
 - `MedMark`, an atom: the MED mark in place of the name, drawn stroke by stroke on a 10s loop. The M rises from the baseline, each row of E and D is drawn left to right, it holds, retracts the way it was drawn and draws again. Still under reduced motion or `still`. Named "Mehmet Ergul" for screen readers by default.
 - `assets/`, exported as `@ergulmehmet92/medkit/assets/*`: the still MED mark and the partner logos (Mantro, NASA, MrSmith Studio, BASF, Artemide), each one colour in `currentColor`. Documented in `assets/README.md`.
 - Tokens: `motion.duration.mark-loop` (10s) and `motion.easing.exit`, slow to start and then gone, with the primitives `time.10000` and `curve.in-expo`.
+- `SectionHead`, a molecule: a section's small numeral, its heading, one lead line and the way in, in one left-aligned column.
+- `font.family.numeral`, the face for section numbers and dates (the mono).
+- Footer takes `mark`, shown at the header brand's size over the name, and `action`, shown under the slogan.
+
+### Changed
+
+- Display type follows its container: `clamp(2.75rem, 0.5rem + 4.2cqi, 6.5rem)`, down from up to 8rem. PageHero is a container and keeps its headline to its first column at every width.
+- Heading type is smaller: `clamp(1.75rem, 1rem + 2.6vw, 3.25rem)`, down from up to 6.5rem.
+- Footer: the mark and name sit on the left; the slogan, now at title size, its action and the link lists run down the right. The name is set at body size.
+- ContactRoutes: links at title size, not feature size, with medium inset, a closing hairline and at most 40rem wide.
+- Cards in `.mk-card-grid` are all the same height, the tallest one's, inside a Reveal too, and a Card's foot sits at its bottom, so chips line up.
 
 ## 2.1.0 (15 Nov 2026)
 

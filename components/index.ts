@@ -25,6 +25,7 @@ export * from "./molecules/field";
 export * from "./molecules/gauge";
 export * from "./molecules/metric";
 export * from "./molecules/pull-quote";
+export * from "./molecules/section-head";
 export * from "./molecules/sparkline";
 export * from "./molecules/status-pill";
 export * from "./molecules/step-relay";
